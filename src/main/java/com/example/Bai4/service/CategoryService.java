@@ -1,20 +1,31 @@
 package com.example.Bai4.service;
 
 import com.example.Bai4.model.Category;
+import com.example.Bai4.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.*;
+
+import java.util.List;
 
 @Service
 public class CategoryService {
-    private List<Category> listCategory = new ArrayList<>();
 
-    public CategoryService() {
-        listCategory.add(new Category(1, "Điện thoại"));
-        listCategory.add(new Category(2, "Máy tính bảng"));
+    @Autowired
+    private CategoryRepository categoryRepository;
+
+    public List<Category> getAllCategories(){
+        return categoryRepository.findAll();
     }
 
-    public List<Category> getAll() { return listCategory; }
-    public Category get(int id) {
-        return listCategory.stream().filter(c -> c.getId() == id).findFirst().orElse(null);
+    public void saveCategory(Category category){
+        categoryRepository.save(category);
+    }
+
+    public Category getCategoryById(Integer id){
+        return categoryRepository.findById(id).orElse(null);
+    }
+
+    public void deleteCategory(Integer id){
+        categoryRepository.deleteById(id);
     }
 }

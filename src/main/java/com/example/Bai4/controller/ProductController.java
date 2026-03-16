@@ -38,7 +38,7 @@ public class ProductController {
     }
 
     @GetMapping("/edit/{id}")
-    public String showEditForm(@PathVariable Integer id, Model model) {
+    public String showEditForm(@PathVariable Integer id, Model model){
 
         Product product = productService.getProductById(id);
 
@@ -48,9 +48,12 @@ public class ProductController {
         return "product/edit";
     }
 
-    @PostMapping("/delete/{id}")
+    // 🔴 sửa đoạn này
+    @GetMapping("/delete/{id}")
     public String deleteProduct(@PathVariable Integer id){
+
         productService.deleteProduct(id);
+
         return "redirect:/products";
     }
 }

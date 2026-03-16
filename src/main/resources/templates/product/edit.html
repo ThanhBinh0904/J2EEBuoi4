@@ -15,7 +15,7 @@
 
     <h2 class="mb-4">Edit Product</h2>
 
-    <form th:action="@{/products/update}" method="post">
+    <form th:action="@{/products/save}" method="post">
 
         <input type="hidden" name="id" th:value="${product.id}">
 

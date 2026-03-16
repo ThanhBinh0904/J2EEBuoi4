@@ -17,15 +17,16 @@ public class CategoryService {
         return categoryRepository.findAll();
     }
 
-    public void saveCategory(Category category){
-        categoryRepository.save(category);
-    }
-
     public Category getCategoryById(Integer id){
         return categoryRepository.findById(id).orElse(null);
+    }
+
+    public void saveCategory(Category category){
+        categoryRepository.save(category);
     }
 
     public void deleteCategory(Integer id){
         categoryRepository.deleteById(id);
     }
+
 }
